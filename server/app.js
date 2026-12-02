@@ -8,13 +8,18 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
 
-const allowedOrigins = (
-  process.env.CORS_ORIGIN ||
-  'http://localhost:5173,https://client-phi-flame-73.vercel.app'
-)
+const envOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    'http://localhost:5173',
+    'https://client-phi-flame-73.vercel.app',
+    ...envOrigins,
+  ])
+);
 
 const corsOptions = {
   origin(origin, callback) {
